@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DropShipElite | Inventory Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f2f4f6",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#dae2fd",
+                    "tertiary-container": "#0b1c30",
+                    "secondary": "#006c49",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-tint": "#565e74",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "tertiary": "#000000",
+                    "on-surface-variant": "#45464d",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-primary": "#bec6e0",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-error-container": "#93000a",
+                    "primary": "#000000",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "surface-bright": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "outline-variant": "#c6c6cd",
+                    "surface-container": "#eceef0",
+                    "on-background": "#191c1e",
+                    "outline": "#76777d",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#75859d",
+                    "on-error": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-secondary-container": "#00714d",
+                    "surface-dim": "#d8dadc",
+                    "on-primary-container": "#7c839b",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-fixed": "#002113",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary-fixed": "#d3e4fe",
+                    "background": "#f7f9fb",
+                    "surface-container-high": "#e6e8ea",
+                    "surface": "#f7f9fb",
+                    "secondary-container": "#6cf8bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "stack-md": "16px",
+                    "margin-mobile": "16px",
+                    "stack-lg": "32px",
+                    "margin-desktop": "40px",
+                    "stack-sm": "8px",
+                    "stack-xs": "4px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] z-40 bg-primary dark:bg-tertiary-container shadow-lg flex flex-col py-6">
+<div class="px-6 mb-8">
+<h1 class="text-headline-md font-headline-md font-black text-on-primary">DropShipElite</h1>
+<p class="font-body-sm text-body-sm text-on-primary/70 mt-1">Elite Dropshipper</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-on-primary/70 dark:text-on-tertiary-container/70 flex items-center gap-3 px-4 py-3 hover:bg-primary-container dark:hover:bg-on-tertiary-fixed-variant hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-on-primary/70 dark:text-on-tertiary-container/70 flex items-center gap-3 px-4 py-3 hover:bg-primary-container dark:hover:bg-on-tertiary-fixed-variant hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<a class="bg-on-primary-fixed-variant text-secondary-fixed-dim border-l-4 border-secondary-fixed flex items-center gap-3 px-4 py-3 active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-md text-label-md">Products</span>
+</a>
+<a class="text-on-primary/70 dark:text-on-tertiary-container/70 flex items-center gap-3 px-4 py-3 hover:bg-primary-container dark:hover:bg-on-tertiary-fixed-variant hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Customers</span>
+</a>
+<a class="text-on-primary/70 dark:text-on-tertiary-container/70 flex items-center gap-3 px-4 py-3 hover:bg-primary-container dark:hover:bg-on-tertiary-fixed-variant hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</nav>
+<div class="px-4 mt-6">
+<button class="w-full py-3 bg-secondary text-on-secondary rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-md hover:brightness-110 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Add New Product
+            </button>
+</div>
+<div class="mt-auto border-t border-on-primary/10 pt-4">
+<a class="text-on-primary/70 dark:text-on-tertiary-container/70 flex items-center gap-3 px-4 py-3 hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="text-on-primary/70 dark:text-on-tertiary-container/70 flex items-center gap-3 px-4 py-3 hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] flex-1 flex flex-col h-screen bg-surface overflow-hidden">
+<!-- TopAppBar Component -->
+<header class="flex items-center justify-between px-gutter w-full h-16 sticky top-0 z-30 bg-surface dark:bg-surface-dim border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-high rounded-full transition-all" data-icon="menu">menu</button>
+<h2 class="font-headline-md text-headline-md text-on-surface">Inventory Management</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-high rounded-full transition-all" data-icon="search">search</button>
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-high rounded-full transition-all" data-icon="notifications">notifications</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center ml-2 border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of a business administrator in a well-lit modern office studio. High-end commercial photography with shallow depth of field, neutral tones, and sharp focus on the face. Sophisticated corporate aesthetics with subtle emerald green highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiZ1uMLlT0NMDrawvPZ_DWy2oWwlbDtjx33QaVHgFYW6AQ1PJ5zmKFEPASkP_kapRqaRONTuiqKwdUkzDTakK0g20oHw5Kx18_jqzUbEs-INVEamdgRCvzCev1WEMyJ2QA0z-IzrZIYxazQfB_aNmSb0faDvoMYR0FI2doAhAFgw2VPrenJH0J-v6Wn_xcu6zwXtDKvvqeiRU-51dvLfbtlCx1ej09UClMXLEHBpZQmMrlqBEipj23ZQ9ge8cmfDUMXdlCOeQVpEhC"/>
+</div>
+</div>
+</header>
+<!-- Canvas / Content -->
+<div class="flex-1 p-8 overflow-y-auto custom-scrollbar">
+<!-- Dashboard Stats Row (Atmospheric Micro-Interactions) -->
+<div class="grid grid-cols-4 gap-gutter mb-stack-lg">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.04)] border border-outline-variant/30 flex flex-col gap-2 hover:-translate-y-1 transition-all duration-300">
+<span class="text-on-surface-variant font-label-md text-label-md">Total SKU Count</span>
+<div class="flex items-end justify-between">
+<span class="text-headline-lg font-headline-lg text-primary">1,248</span>
+<span class="text-secondary font-label-sm text-label-sm bg-secondary-container px-2 py-0.5 rounded-full">+12%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.04)] border border-outline-variant/30 flex flex-col gap-2 hover:-translate-y-1 transition-all duration-300">
+<span class="text-on-surface-variant font-label-md text-label-md">Active Listings</span>
+<div class="flex items-end justify-between">
+<span class="text-headline-lg font-headline-lg text-primary">842</span>
+<span class="material-symbols-outlined text-secondary" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.04)] border border-outline-variant/30 flex flex-col gap-2 hover:-translate-y-1 transition-all duration-300">
+<span class="text-on-surface-variant font-label-md text-label-md">Low Stock Alerts</span>
+<div class="flex items-end justify-between">
+<span class="text-headline-lg font-headline-lg text-error">24</span>
+<span class="material-symbols-outlined text-error" data-icon="warning" data-weight="fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.04)] border border-outline-variant/30 flex flex-col gap-2 hover:-translate-y-1 transition-all duration-300">
+<span class="text-on-surface-variant font-label-md text-label-md">Out of Stock</span>
+<div class="flex items-end justify-between">
+<span class="text-headline-lg font-headline-lg text-on-surface-variant">8</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="block">block</span>
+</div>
+</div>
+</div>
+<!-- Table Actions Filter Bar -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.04)] border border-outline-variant/30 p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-bright border border-outline-variant rounded-lg font-body-sm text-body-sm focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none" placeholder="Search product name, SKU, or category..." type="text"/>
+</div>
+<select class="px-4 py-2 bg-surface-bright border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface focus:ring-2 focus:ring-secondary outline-none">
+<option>All Categories</option>
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Home &amp; Garden</option>
+<option>Accessories</option>
+</select>
+<select class="px-4 py-2 bg-surface-bright border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface focus:ring-2 focus:ring-secondary outline-none">
+<option>Stock Status: All</option>
+<option>In Stock</option>
+<option>Low Stock</option>
+<option>Out of Stock</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<!-- Product Inventory Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.04)] border border-outline-variant/30 overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Product</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">SKU</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Category</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Price</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Stock Status</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Table Row 1 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex-shrink-0 overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="Modern high-tech noise-canceling headphones in a minimalist product photography style. Shot on a neutral grey background with soft cinematic lighting that highlights the sleek matte texture and professional build quality. Minimalist corporate aesthetic with crisp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7rf67AkfHEpx8Ncd1YYhMxOWAc4ouZasOuIzcYGfvox1s1SSr0iQCT1nyMu3W6498cST8kXjEP49S9AS19oiyk6V5PwGAzeKVM_OnI8By3OU9pnXUs045nsKWo-rgkd8fy0WIQDIQrPM0MfHFYEdKLXSv4stSnDQs3vAPr_fs7Y3BtggL19CRvOb2wWCdejYH4gvaZ0zPZGsCx1-iVYoSJJH-jVxoBFzb5L1bLcmBbHSy0-usaGrw-d4DFE9HKiwwj8CmKgrHkQ3d"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Pro Series Wireless Headphones</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Space Grey, v2.0</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">EL-AUD-994</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded-md font-label-sm text-label-sm">Electronics</span>
+</td>
+<td class="px-6 py-4 font-label-md text-label-md text-primary">$129.99</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                    In Stock (452)
+                                </div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Table Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex-shrink-0 overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="High-end ceramic espresso cup set featuring a minimalist matte white finish and organic textures. Studio lighting emphasizing the elegant curves and high-quality artisan craftsmanship. Professional product photography with a bright, clean, light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh20CLNOGRCb0Gy-0fQbu8KDWZ64zo5QHXye3ZlCW0hnyQpRNDWf4CULpsuK_WrlGXZI8lRkRXAzJ6OPSiDsh9ygInfxQBKrdVV8FPKJDUblV6XMO-jSOMnQU9QFiMWp2iXVkhl1gpOZGrmV7KFduGrOpzRvuOiOsuz7vdHq-JhexyeuPTXQRhXamvNlgyWFtQjCoFKgjUGcVR7xqabupbN5tHMOH_4dOZxhE9ST5kRWI34Ml6-75adOg8LE16WFAM9_Mb62r0X3tt"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Artisan Ceramic Coffee Set</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Matte White, Set of 4</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">HM-KIT-021</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded-md font-label-sm text-label-sm">Home &amp; Garden</span>
+</td>
+<td class="px-6 py-4 font-label-md text-label-md text-primary">$45.00</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-error font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                                    Low Stock (12)
+                                </div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Table Row 3 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex-shrink-0 overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="Premium minimalist leather backpack in deep charcoal black, showcasing fine stitching and sophisticated hardware. Soft overcast lighting creates a high-end fashion catalog feel with focused clarity on textures. Professional product shot against a light grey studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANRBcGDvLcorCG38J_sog9wlenNJxyC2s_cEgHNvKPNHT_vRAIrdSf-uz8coICd7W-7KgVdje2-N1VKj6A4zRux8DN_7qxFhvESOdTTWT4E7Sak5fHAl4tmfoGda2i2iyvqVB2PWiHB_AoPHuEXtN2ipbyJN8sCevgKhAnKFTRKM6z1bDrTiWyDOg44cVbXueyikaLt_yZdD4kI_feGb8dGRvyaBzFmNJZl6bv8zrKpFyBnNZ2BjZmN_1lFbicCcxh4bEqy8uq7V4c"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Urban Leather Backpack</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Charcoal Black, 15L</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">AC-BAG-552</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded-md font-label-sm text-label-sm">Accessories</span>
+</td>
+<td class="px-6 py-4 font-label-md text-label-md text-primary">$189.00</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                    In Stock (84)
+                                </div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Table Row 4 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex-shrink-0 overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="Sophisticated smart home hub device with a sleek glass interface and aluminum body. Studio photography utilizing cool-toned accents and crisp, sharp edges. Professional tech aesthetic, minimalist presentation on a polished surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQZ4n8-fbWPV3N6Gw1natHgosKVKDopX2-mq4Yym21yzULrm5Fr3ADITR9Yczbtl7K6Jp6EEvibCJBOIRmkGhDVTwlKv6qJey5Q8vtfMYqsNMMusVZtx1BLk-3AtZKYpywj5yUEyHSuNSkzTKqB5s_YzawwVOLynpgip-E3ejiiX5jA4oF0FzbI8jYczyxrKdTIxGHFqT0p_vY2C0mMiYxigc5U5x7XvMFyO8o5STbgX24DSpIY5ZU1DSJMsq9DRSmlxxwK7i3j_Q-"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Smart Home Hub v3</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Universal Interface</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">EL-SMT-009</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded-md font-label-sm text-label-sm">Electronics</span>
+</td>
+<td class="px-6 py-4 font-label-md text-label-md text-primary">$299.99</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                    Out of Stock (0)
+                                </div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 bg-surface-container-low flex items-center justify-between border-t border-outline-variant/30">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 1 to 4 of 1,248 products</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 border border-outline-variant rounded-md text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-sm text-label-sm">Previous</button>
+<button class="px-3 py-1 bg-secondary text-on-secondary rounded-md font-label-sm text-label-sm">1</button>
+<button class="px-3 py-1 border border-outline-variant rounded-md text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-sm text-label-sm">2</button>
+<button class="px-3 py-1 border border-outline-variant rounded-md text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-sm text-label-sm">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="px-3 py-1 border border-outline-variant rounded-md text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-sm text-label-sm">Next</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Component -->
+<footer class="w-full mt-auto bg-surface-container-high dark:bg-tertiary-container border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-desktop py-4 flex flex-col md:flex-row justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface dark:text-on-tertiary-container">© 2024 DropShipElite. Professional Commerce Solutions.</span>
+<div class="flex gap-6 mt-4 md:mt-0">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary transition-all" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary transition-all" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dropdown/Filter logic simulation
+            const selects = document.querySelectorAll('select');
+            selects.forEach(select => {
+                select.addEventListener('change', (e) => {
+                    console.log(`Filtered by: ${e.target.value}`);
+                });
+            });
+
+            // Tab navigation simulation
+            const navLinks = document.querySelectorAll('aside nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    // Prevent default for demo
+                    e.preventDefault();
+                });
+            });
+        });
+    </script>
+</body></html>
